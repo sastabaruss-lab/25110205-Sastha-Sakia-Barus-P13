@@ -10,7 +10,11 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-
+/**
+ * Membuka koneksi JDBC ke MySQL/MariaDB.
+ * Alamat server dan akun dibaca dari config/database.properties,
+ * sehingga password tidak ditulis di dalam source code.
+ */
 public final class KoneksiDB {
 
     public static final String DRIVER = "com.mysql.cj.jdbc.Driver";
@@ -81,6 +85,3 @@ public final class KoneksiDB {
                 konfigurasi.getProperty("db.password", ""));
     }
 }
-
-
-

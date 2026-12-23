@@ -55,6 +55,7 @@ public class FormBarang extends JFrame {
     private final JLabel lblPengguna = new JLabel(" ");
     private final JLabel lblHak = new JLabel(" ");
     private final JButton btnPeminjaman = new JButton("Catat Peminjaman");
+    private final JButton btnPengembalian = new JButton("Catat Pengembalian");
 
     // ---------- Komponen pencarian ----------
     private final JTextField txtCari = new JTextField(22);
@@ -107,9 +108,10 @@ public class FormBarang extends JFrame {
     private transient Runnable aksiPilihBaris = TANPA_AKSI;
     private transient Runnable aksiTutup = TANPA_AKSI;
     private transient Runnable aksiPeminjaman = TANPA_AKSI;
+    private transient Runnable aksiPengembalian = TANPA_AKSI;
 
     public FormBarang() {
-        super("Inventori Laboratorium | P13 - Transaksi Peminjaman");
+        super("Inventori Laboratorium | P14 - Transaksi Pengembalian");
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
             @Override
@@ -146,10 +148,16 @@ public class FormBarang extends JFrame {
         header.setOpaque(false);
         btnPeminjaman.setFont(btnPeminjaman.getFont().deriveFont(Font.BOLD));
         btnPeminjaman.setToolTipText("Buka jendela pencatatan peminjaman barang");
+        btnPengembalian.setFont(btnPengembalian.getFont().deriveFont(Font.BOLD));
+        btnPengembalian.setToolTipText("Buka jendela pencatatan pengembalian barang");
+        JPanel tombolTransaksi = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        tombolTransaksi.setOpaque(false);
+        tombolTransaksi.add(btnPeminjaman);
+        tombolTransaksi.add(btnPengembalian);
         JPanel barisJudul = new JPanel(new BorderLayout(10, 0));
         barisJudul.setOpaque(false);
         barisJudul.add(judul, BorderLayout.CENTER);
-        barisJudul.add(btnPeminjaman, BorderLayout.EAST);
+        barisJudul.add(tombolTransaksi, BorderLayout.EAST);
         header.add(barisJudul, BorderLayout.NORTH);
         header.add(infoPengguna, BorderLayout.SOUTH);
         utama.add(header, BorderLayout.NORTH);
@@ -246,6 +254,7 @@ public class FormBarang extends JFrame {
         txtCari.addActionListener(e -> aksiCari.run());
         btnSemua.addActionListener(e -> aksiTampilkanSemua.run());
         btnPeminjaman.addActionListener(e -> aksiPeminjaman.run());
+        btnPengembalian.addActionListener(e -> aksiPengembalian.run());
         tabel.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 aksiPilihBaris.run();
@@ -326,6 +335,10 @@ public class FormBarang extends JFrame {
         aksiPeminjaman = Objects.requireNonNull(aksi);
     }
 
+    public void onPengembalian(Runnable aksi) {
+        aksiPengembalian = Objects.requireNonNull(aksi);
+    }
+
     // =====================================================================
     // 3. MEMBERIKAN ISIAN KEPADA CONTROLLER (teks apa adanya)
     // =====================================================================
@@ -403,6 +416,7 @@ public class FormBarang extends JFrame {
         btnCari.setEnabled(siap);
         btnSemua.setEnabled(siap);
         btnPeminjaman.setEnabled(siap);
+        btnPengembalian.setEnabled(siap);
         tabel.setEnabled(siap);
 
         lblMode.setText(modeBaru

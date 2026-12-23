@@ -17,7 +17,7 @@ import java.util.concurrent.ExecutionException;
 import javax.swing.SwingWorker;
 
 /**
- * CONTROLLER: pengatur alur Form Barang (Praktikum 11, diperbarui Praktikum 12 dan 13).
+ * CONTROLLER: pengatur alur Form Barang (Praktikum 11, diperbarui Praktikum 12, 13, dan 14).
  *
  * Alur setiap tindakan:
  * View (klik) -> Controller -> periksa hak akses -> Model (Barang.baru) -> DAO -> database
@@ -26,6 +26,7 @@ import javax.swing.SwingWorker;
  * Praktikum 12: Controller hanya mengenal KONTRAK (interface BarangDAO dan KategoriDAO).
  * Nama class implementasi (BarangDAOImpl, KategoriDAOImpl) hanya ditulis di method buka().
  * Praktikum 13: tombol "Catat Peminjaman" membuka Form Peminjaman melalui PeminjamanController.
+ * Praktikum 14: tombol "Catat Pengembalian" membuka Form Pengembalian melalui PengembalianController.
  *
  * Controller tidak menyusun komponen Swing dan tidak berisi teks SQL.
  */
@@ -82,6 +83,7 @@ public final class BarangController {
         view.onPilihBaris(this::pilihBaris);
         view.onTutupJendela(this::tutupJendela);
         view.onPeminjaman(this::bukaPeminjaman);
+        view.onPengembalian(this::bukaPengembalian);
         aturTampilan();
     }
 
@@ -238,6 +240,20 @@ public final class BarangController {
         PeminjamanController.buka(view, sesi, barangDao);
         bersihkan();
         muatData("Form peminjaman ditutup. ");
+    }
+
+    /**
+     * Praktikum 14: membuka Form Pengembalian.
+     * Sama seperti peminjaman, jendelanya modal. Setelah jendela ditutup,
+     * stok mungkin bertambah, jadi daftar barang dimuat ulang.
+     */
+    private void bukaPengembalian() {
+        if (sibuk) {
+            return;
+        }
+        PengembalianController.buka(view, sesi);
+        bersihkan();
+        muatData("Form pengembalian ditutup. ");
     }
 
     private void tutupJendela() {

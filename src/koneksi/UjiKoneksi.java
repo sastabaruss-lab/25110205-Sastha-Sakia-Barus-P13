@@ -10,7 +10,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Properties;
 
-
+/**
+ * Program uji koneksi JDBC bertahap (Praktikum 6). Jalankan dengan klik kanan
+ * file ini > Run File (Shift+F6).
+ */
 public class UjiKoneksi {
 
     public static void main(String[] args) {
